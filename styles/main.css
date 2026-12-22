@@ -710,6 +710,75 @@ button[aria-busy="true"] {
   }
 }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout {
+  margin: 0 0 1.2rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--chart-surface);
+  --student-bg-raised: var(--bg);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--bg);
+  --student-surface-3: var(--bg-soft);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--muted);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--bg-soft);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 14%, var(--panel));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--panel));
+  --student-alarm: var(--danger);
+  --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--panel));
+  --student-alarm-ink: var(--text);
+  --student-display: "Space Grotesk", "Trebuchet MS", sans-serif;
+  box-sizing: border-box;
+  width: calc(100% - 1.6rem);
+  max-width: 1100px;
+  margin: 0.4rem auto 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+/* This lab stretches every button and paints a gradient on it. The panel's buttons have their own look. */
+#challenge button {
+  width: auto;
+  background-image: none;
+}
+/* This lab gives all text one size. Inside the panel, these texts take the size of their box. */
+#challenge :is(.student-share, .student-transcript) p,
+#challenge .student-python-reference li {
+  font-size: inherit;
+}
+/* The help above the editor has one line for each method, and the explanation of the solution has paragraphs. */
+#challenge :is(#student-code-help, #student-reference-explanation) {
+  white-space: pre-line;
+}
+/* A game with many calls must not push the solution and the kit far down the page. */
+#challenge #student-trace {
+  max-height: 30rem;
+  overflow-y: auto;
+}
+/* Many code fonts draw ->, <= and == as one sign that a beginner cannot type. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

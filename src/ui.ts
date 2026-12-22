@@ -151,6 +151,9 @@ function renderAppShell(): void {
         <p class="cl-hero-why-text">Choosing the right algorithm is not enough: timing leaks have broken RSA, AES, HMAC, and TLS in shipped systems. When execution time depends on secret data, an attacker who measures it can recover keys and MACs, which is why constant-time code is mandatory in crypto.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge">
+      <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+    </aside>
 
     <main id="main-content" aria-label="Timing oracle demo panels">
       <section class="panel" aria-labelledby="panel1-title">

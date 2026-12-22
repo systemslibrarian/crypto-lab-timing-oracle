@@ -4,6 +4,8 @@
 
 `crypto-lab-timing-oracle` is a browser demo of timing side-channel behavior in string comparison, WebCrypto HMAC-SHA-256 verification, toy RSA arithmetic, and cache-sensitive memory access patterns. It shows vulnerable and constant-time implementations side by side using live browser timing measurements. The core cryptographic primitives in this demo are HMAC-SHA-256 and RSA, while the timing panels illustrate how implementation choices can leak secret-dependent information. HMAC is a symmetric primitive and RSA is an asymmetric primitive, and both are evaluated here under a side-channel threat model where attackers observe timing differences.
 
+Below the panels, a **Python Challenge** lets students write the attack themselves. Their program recovers a 5-byte MAC from modelled comparison times with random noise, and then fails against the constant-time comparison.
+
 ## When to Use It
 
 - Use it to teach why constant-time comparison is required for MAC and secret checks, because it makes timing leakage visible with repeatable measurements.
@@ -18,6 +20,41 @@
 The demo lets you run timing experiments for string comparison, HMAC verification, RSA exponentiation behavior, and cache access timing. You can change controls such as target secret string, attacker guess string, message, and forged MAC hex, then trigger benchmark runs to compare vulnerable versus constant-time outcomes. Iteration counts and experiment parameters are built into each panel button action rather than exposed as free-form inputs. Each panel turns its raw measurements into a plain-language verdict (for example "Timing signal observed this run" or "Signal below noise this run"), scoped to the sample count and machine that produced it rather than asserting the secret is recoverable, renders a chart with a legend and labelled axes, and exposes the underlying numbers in a collapsible data table for screen readers and copy-paste. Benchmarks run after first paint with a visible "Running…" state so the page stays responsive, and charts redraw on resize without re-measuring.
 
 To build intuition independently of noisy browser timers, two panels also include a **deterministic mechanism animation** driven by exact instruction counts (not the clock). Panel 1 steps the vulnerable compare loop byte by byte against your current guess — lighting matched bytes green, stopping visibly at the first mismatch, and showing a running byte-check counter that is lower for the vulnerable path (secret-dependent) than for the constant-time path (always the full length). Panel 3 renders the generated private exponent as a row of bits and animates square-and-multiply performing an extra multiply only on the 1-bits (so its multiply count equals the Hamming weight — the leak) versus the Montgomery ladder doing one square and one multiply on every bit — which is literally what the benchmarked `modPowMontgomeryLadder` does, via a branchless conditional swap, so the animated schedule and the timed routine are the same algorithm. Panel 1 leads with a time-vs-correct-prefix-length line chart (with an optional "modeled, not measured" ideal-signal overlay for when the live timer is too coarse to resolve the leak) and demotes the distribution histogram to the collapsible data section. Every chart carries a plain-language "what am I looking at" caption, and the cache-latency ladder and constant-time panels are annotated inline to say which numbers are measured versus which are a fixed reference.
+
+## Challenge: recover a MAC from noisy times
+
+[Open the Challenge](https://systemslibrarian.github.io/crypto-lab-timing-oracle/#challenge). Panel 2 measures the time of a MAC check for a MAC that it already knows. In the Challenge, students do not know the MAC. They write a Python function `recover(oracle) -> bytes` that finds it. The program runs inside the page.
+
+The game never uses a clock. One time is 100 units for the request, plus 10 units for each byte check of the comparison, plus random noise with a normal distribution (mean 0, standard deviation 10). The byte checks come from the lab's own mechanism models in `src/mechanism.ts`, the ones behind the animation in Panel 1. So the game works the same way on every computer.
+
+**What the program receives.** The service computes the MAC of one public message: HMAC-SHA-256 under a secret key, cut to its first 5 bytes.
+
+- `oracle.info()` returns the public facts: the message, the limits and the time model. It is free, up to 8 times per game.
+- `oracle.time_vulnerable(guesses, samples)` sends 1 to 256 guesses to the comparison that stops at the first wrong byte, each guess 1 to 25 times.
+- `oracle.time_constant(guesses, samples)` does the same with the comparison that always checks all 5 bytes.
+- Both `time_` methods return the list of times for every guess, and whether the service accepted the guess. One guess that is sent once is one request. A game allows 33,000 requests to both comparisons together, in at most 500 calls. So a program puts many guesses into one call.
+
+**What it must return.** The MAC as `bytes`, exactly 5 of them, byte 0 first.
+
+**How a game is won.** The lab's constant-time comparison must accept the returned MAC. One wrong byte loses the game. Every game makes a new secret key, and so a new MAC. An exception, a wrong request, too many requests or calls, a wrong return type or a timeout stops the run as an error. It is never counted as a win.
+
+**What the theory predicts.** The right next byte costs one more byte check, which is as large as the noise of one request. The noise of an average falls with the square root of the number of samples. These rates were worked out by numeric integration of the noise model, not measured:
+
+| Program | Requests per game | Games won |
+| --- | --- | --- |
+| 1 sample for every guess | 1,280 | about 1 in 277,000 |
+| 9 samples for every guess | 9,472 | 10% |
+| 16 samples for every guess | 16,640 | 55% |
+| 25 samples for every guess | 25,856 | 91% |
+| Worked solution: 24 samples, then two more passes over the slowest 64 and 16 guesses | 32,512 | at least 99.99% |
+| Worked solution against the constant-time comparison | 32,512 | about 1 in 4 billion |
+| Starter: returns five zero bytes | 6 | 1 in 2^40 |
+
+The time of the last byte says nothing, because a right and a wrong last byte both cost 5 byte checks. The program finds this byte from the accepted answer. The work of the attack grows with the length of the MAC: about 8,000 requests for each further byte. A full search gets 256 times longer with each further byte.
+
+**The kit.** The [Python kit](https://systemslibrarian.github.io/crypto-lab-timing-oracle/timing-oracle-python-kit.zip) plays the same game on your own computer with Python 3.10 or newer, and needs nothing else. It holds the starter, the worked solution, a separate Python version of the game and its tests. Its source is in `python/`.
+
+The attack and its remedy are described in [RFC 8439, section 4](https://doi.org/10.17487/RFC8439). A result here says nothing about a real server or a real library.
 
 ## What Can Go Wrong
 
@@ -63,14 +100,16 @@ More broadly: browser timers are intentionally coarsened after Spectre mitigatio
 ## Verification
 
 ```bash
-npm test           # unit + DOM integration and maintenance error-path controls
-npm run build      # type-check (tsc) and produce a production build in dist/
-npm run test:e2e   # build, serve dist/, and drive it in Chromium (claims + a11y)
+npm test                          # Python kit tests, then unit + DOM integration and maintenance error-path controls
+npm run test:python               # only the tests of the Python kit
+npm run test:challenge-mutations  # 67 deliberate mistakes in the Challenge game; every one must be caught
+npm run build                     # type-check (tsc) and produce a production build in dist/
+npm run test:e2e                  # build, serve dist/, and drive it in Chromium (claims + a11y + Challenge)
 ```
 
-The crypto primitives (constant-time comparison, hex parsing, the timing-leak verdicts, and the statistics helpers) are covered by unit tests, and a happy-dom integration test boots the full UI headless. Tests run in CI before every GitHub Pages deploy. No environment variables are required.
+The crypto primitives (constant-time comparison, hex parsing, the timing-leak verdicts, and the statistics helpers) are covered by unit tests, and a happy-dom integration test boots the full UI headless. The Challenge game has 14 unit tests in `src/challenge/`, and the Python kit has 15 tests of its own. Both sides reproduce the values in `python/fixtures/mac-recovery.json`, which come from RFC 4231, the OpenSSL command line and a rule worked out by hand. Tests run in CI before every GitHub Pages deploy. No environment variables are required.
 
-`npm run test:e2e` runs two browser suites against the built bundle: `e2e/a11y.spec.ts` (WCAG A/AA across every state the lab renders, at desktop and 380px, in the one theme it ships) and `e2e/claims.spec.ts`, which checks that what the page says matches what it measured. Each panel's verdict is recomputed from the numbers that panel itself rendered — never compared against a fixed sentence — the mechanism counters are checked for internal consistency (inspected + skipped bytes = secret length; naive multiplies = the exponent's Hamming weight), the displayed MAC is re-derived independently with WebCrypto, and every failure path (malformed MAC hex, a fault-injected WebCrypto failure) must both reach its failure state and name its cause. Any uncaught page exception fails the run.
+`npm run test:e2e` runs three browser suites against the built bundle: `e2e/a11y.spec.ts` (WCAG A/AA across every state the lab renders, at desktop and 380px, in the one theme it ships), `e2e/challenge.spec.ts` (14 tests that run the starter, the worked solution and the control in the page's own Python) and `e2e/claims.spec.ts`, which checks that what the page says matches what it measured. Each panel's verdict is recomputed from the numbers that panel itself rendered — never compared against a fixed sentence — the mechanism counters are checked for internal consistency (inspected + skipped bytes = secret length; naive multiplies = the exponent's Hamming weight), the displayed MAC is re-derived independently with WebCrypto, and every failure path (malformed MAC hex, a fault-injected WebCrypto failure) must both reach its failure state and name its cause. Any uncaught page exception fails the run.
 
 ---
 

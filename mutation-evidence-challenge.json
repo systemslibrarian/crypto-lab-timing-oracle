@@ -1,0 +1,412 @@
+{
+  "recordedAt": "2026-12-22T17:24:37.290Z",
+  "testFile": "src/challenge/mac-recovery.test.ts",
+  "sourceSha256": "da3d8b5fa21df89b65dc0be4e7e048926941ae43c9dd5e374b48c20de6cfef68",
+  "baselineArtifactSha256": "1a6ed11c14f534bcc84152218513b514e36952950cf2482f57c26673a243ed1c",
+  "restoredArtifactSha256": "1a6ed11c14f534bcc84152218513b514e36952950cf2482f57c26673a243ed1c",
+  "mutations": [
+    {
+      "name": "four right bytes are enough",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "7bf0054e3df80aa3c082c8c1f0687be9eb5aa9a02abbcc9237c8c7c8d6824473",
+      "failedTest": "needs all five bytes, and one wrong bit in any of them loses"
+    },
+    {
+      "name": "the first byte is not compared",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "87cc806611c0ee39c4d1f7bab6a23133d76dbfb489d9ba9fd4acc4cd4e1eece7",
+      "failedTest": "needs all five bytes, and one wrong bit in any of them loses"
+    },
+    {
+      "name": "the lowest bit of a byte does not matter",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "6c13a6d34032b69984a4c6ae98c6a6dd2adb4c78958e2151e837062f6388802a",
+      "failedTest": "needs all five bytes, and one wrong bit in any of them loses"
+    },
+    {
+      "name": "every finished game is a win",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "68eb03eb2ae48863aebb4e21afd52f2046f65a9b9b96e931b46a9d052985d57b",
+      "failedTest": "is won by averaging in fresh games, and the constant-time comparison gives the program nothing"
+    },
+    {
+      "name": "the right leading bytes are counted wrongly",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "b219815ecb2b26d5341ad933ab3b2a81be9751a131c7ac0b345b7f5bdac25f98",
+      "failedTest": "needs all five bytes, and one wrong bit in any of them loses"
+    },
+    {
+      "name": "every game has the same MAC",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "31a9649e7d307aaf3c1960fe1bd00dae66cd2155640fc7819004933ba8f3cc7f",
+      "failedTest": "computes a new MAC with a new key for every game"
+    },
+    {
+      "name": "the key is always zero",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "1e15252d50db26ff77cd791cc8395fdc00f27b57717ce74203214150afa11be3",
+      "failedTest": "computes a new MAC with a new key for every game"
+    },
+    {
+      "name": "the key has only one random byte",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "32ab19e60f53dcf180c0424d88ac4c0db3f5b3803c5b422ab28b45264e34b70b",
+      "failedTest": "computes a new MAC with a new key for every game"
+    },
+    {
+      "name": "the MAC is another hash",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "fa324fc5832e1189028158358145e89d6fb731fed3ebbcf5105d03b600e9587d",
+      "failedTest": "computes the published HMAC values and the separately computed MAC of this game"
+    },
+    {
+      "name": "the MAC is the end of the HMAC value",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "83bbf64eba648dc6d9ad7294b00e978cec92f5f49137db1cf95cf773118af7b6",
+      "failedTest": "computes the published HMAC values and the separately computed MAC of this game"
+    },
+    {
+      "name": "another message",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "56121f4d05c1fb5af708b950c6264fddda419f1259ea59f9e8d1000a6eb34740",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "a shorter MAC than the page says",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "3deadde766f199bf9b9e158e149284b87865746bc364c2f4d49db2b4db19210c",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "both paths stop early",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "6ac0be84fcb72451fe4f71bfad0ad3018d22b5ceadc97d47a8a3828fb7cce556",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "both paths check every byte",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "706909cc85e2cfeb57c5e5dafcad739c63076bedfd39e01fee4505906600de1a",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "the two oracle methods are exchanged",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "aea6838414dfd41e5bf8a21ed9eafcdbcb10e10898cafb0989a37a8a8cd5832d",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "the number of checks does not reach the time",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "14477808319436f81409f435cbd7c2724260d4d97d062cbe8a594185f435d8ae",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "every guess is accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "c3246a184490c98d4e8805cf59808e0acb72be61c7bfdf3e4be48445f9024867",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "no guess is accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "51b4fb75f33e9dc6badc3d0ba5e6e778fa3cf64111e90ca0add4642920a67412",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "a slower request",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "966e49f98bf0d6a4fd635322f3d9b9cc4537501c90b5c5a99d47400951883f9d",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "a cheaper byte check",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "bd6f59ff76be824285cd60e21dca9c30b07756191394df7a3b01a22b98fd5fee",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "less noise than the page says",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "9d205aefc4ed83841df877fca5c6dc9da61d58cae120521609f40ad9a0fd9980",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "the noise does not reach the time",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "2bdb7e369a2ab23c88501a285a99fa28e63f06766bebc10dc5898d90acc65e63",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "all samples of a guess share one noise value",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "0e6756d95642da2c254d063cea67897c9a93802cb15a37844e112c9e9bc9ef58",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "the times are not rounded",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "6c59841dece5fd13366d2df980a6f9a7c2640cf1de3cb882b07209de464c3c50",
+      "failedTest": "reproduces the separately computed times and answers of both comparisons"
+    },
+    {
+      "name": "the noise repeats",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "6073dcb3eb660d99886dcb8acebeff1dca1e5f28ea4243905d452d0832522e7e",
+      "failedTest": "adds new noise to every request, from a normal distribution with mean 0 and deviation 1"
+    },
+    {
+      "name": "the noise is never negative",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "dc736c0fd580f4342ea01d82c4444402ad00a1448470e350aa6d83bae4e586c3",
+      "failedTest": "adds new noise to every request, from a normal distribution with mean 0 and deviation 1"
+    },
+    {
+      "name": "the noise has another distribution",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "e6d15eef347753b5cf602a874913507f5266bbbca0280ddf05b65f70e013862a",
+      "failedTest": "adds new noise to every request, from a normal distribution with mean 0 and deviation 1"
+    },
+    {
+      "name": "real games have no noise",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "49118bab53ca3729947c53e05dd8df642242a1b3a0cc766dafa5beafa56b682b",
+      "failedTest": "adds new noise to every request, from a normal distribution with mean 0 and deviation 1"
+    },
+    {
+      "name": "more requests than the page says",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "f810be35630544b6f29c523e81994cf85918055a175d602b0eeeef3a2d6b0e8e",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "a call with many guesses costs one guess",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "caab8df39770c2551099e74ee72ff9d9e17502c47bac28ae7e9dd821f9bea490",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "samples are free",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "db73c01d618cae51cf8182916ad586440d3703ba9a847986b212e0aa8bc1ec94",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "each comparison has a budget of its own",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "cea575b400b9a1be246719ae720e2e05c4569759b38feb72bafdcd5a0e89d9ec",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "requests are not counted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "3aefe626c2a800c9b7742ad9b335b1695c5fd98f997c5dc471b2041696a5fb7a",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "more calls than the page says",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "3538e006ec47ddc26992af9374cfbd5db1d13a50362a26452a3d68f3cfd9b6c1",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "the last allowed call is refused",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "174564e84ca2fa83bb3548661dfc9701edc16278cdb74afba77b986979a2bd37",
+      "failedTest": "allows 500 calls to both comparisons together"
+    },
+    {
+      "name": "calls are not counted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "9fc46b5f15c123b7398515b69cf081c6e5f14cf4484f292906ab8fbdd0082b3c",
+      "failedTest": "allows 500 calls to both comparisons together"
+    },
+    {
+      "name": "calls to the constant-time comparison are not counted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "91c8d4fd4f7ab2cb7ed9ea99d4d819b2e9223f39b7532dcc7fa0f13dc102b0e7",
+      "failedTest": "allows 500 calls to both comparisons together"
+    },
+    {
+      "name": "more info calls than the page says",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "98ae2f70944e3a183759b5885d5a10c2d7381b7ad8a104a6c246d27d26c203e5",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "info calls use up the requests",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "6bbc0b3942e60b686fa945e7f2446418c3380ab7f481b69e975f05b45e3bcd0b",
+      "failedTest": "allows 33,000 requests to both comparisons together and eight free info calls"
+    },
+    {
+      "name": "info gives the wrong MAC length",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "d0f6898d8ece92a20d67617e436af5cbacbffedd142f2f299a74084dad1bc818",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong budget",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "92aead82d46d90bd7a0f401a1da992db8b589620f9580e92865e0141c3ab656f",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong number of calls",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "22f8c76f39944a828780a9fdfaa33c376d4675f5fd307fd8c7c9f165eb7f7371",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong number of guesses",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "8dbedcdcb4d54f36fcfc4894342a09648b3499957e4b2e9f19e732178587cc9a",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong number of samples",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "3f1929ddfdbab86ecbd16da67f7557e0ed6ac705d4cdd2e2e385ad438ed72bcb",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong base time",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "17d9879a28df5d4ee0ea978a45425193792838956e6791b61d94bd2373597d4e",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong check time",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "33bd41615ea4c93f201202f8b28814da16002206b8e0041e3b7714bb5e31936f",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives the wrong noise",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "c348b10f1572409f165d68d3ba9b4544591d586be1917db73b44d0986568e3d6",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "info gives another message",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "f03c691251e4d711db76293c8ee9bc858a201edc86cdbbd4ece6223e2590a409",
+      "failedTest": "pins the limits and discloses the public facts and nothing else"
+    },
+    {
+      "name": "257 guesses are accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "9c357cb2e66dde8ad4cdb0fc02fa609df1fe7ab764435228bbb31d10e16f3785",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "26 samples are accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "3f9c5d7113b8b1b02215d9e1f1277b74a0b3522b3571fbbb1e362c37b91a008e",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "an empty list of guesses is accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "b94266075df286697a313baad50979e9707540cf606fec2a5d16408a496cb4d4",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "zero samples are accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "7c557ed67fe3d26d0a0ddec134d428f7fbd7b073edf668ec1d4ac8dc905f2da8",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "part of a sample is accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "e4195edfe26d3fc60c1ef2db2319b1b3a048e520a65ad8dffe5d5ff2284eb2be",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "guesses of any length are accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "a252df3cd57d980c7c6b4eb1280982377acc1131b72eed00d2fa0928a0e7c66d",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "text is accepted as a guess",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "29b1e61e5682841394cce462acb11fedbb25c0c5d1a1a54589b608b5b2bdba77",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "a third argument is ignored",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "c92cbb38460b0f25fa01ce95e5d1ac32e8673ea8e0246f135c2bef16b884a618",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "info accepts an argument",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "fd409f88914041ed4c108c59e667e89fc9dabd9e9d8024648c378eeda2fc1833",
+      "failedTest": "stops the game on a wrong request"
+    },
+    {
+      "name": "an answer of any length is accepted",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "e39a8d6e319f0162326029330d0167c0743b63a7d17551416ed5a7e2f2148700",
+      "failedTest": "stops the game on an answer that is not five bytes"
+    },
+    {
+      "name": "text gets no advice",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "2aff567a9013ed0808298f902923ab38955c475a30dc614d27482c53e34fc367",
+      "failedTest": "stops the game on an answer that is not five bytes"
+    },
+    {
+      "name": "a list of numbers is accepted as an answer",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "3effb17e0ed0fbafbf1017d67791a67bf69e4fa724a6ab13c4e487f48eac3dff",
+      "failedTest": "stops the game on an answer that is not five bytes"
+    },
+    {
+      "name": "the result does not say that nothing was sent",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "40f6a37404cbb9aa6f9bf08a0c75a77fa1de648c271e2aa3947c2ba72d3f0814",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    },
+    {
+      "name": "the result does not explain the constant-time comparison",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "2e9043a2815b6a7642f1e39b9f91e8e4b1659d09a3722291ec76242b8996e27c",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    },
+    {
+      "name": "the result does not explain the last byte",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "a4f7f6d8c2b5d7a3f4841bcead93a4b53fafda05f4b2c02e16cea6012af723e9",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    },
+    {
+      "name": "the result gives the wrong total",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "9c17ae1fb2d3e5bb4db83e316d0399a99492d9426cfd6c5d71258822be85a2a9",
+      "failedTest": "explains a win and every kind of loss in plain words"
+    },
+    {
+      "name": "the requests are not added up",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "8a1e74ff854798c6a2f0cf9677672cf81f0e58241934e323f4542380547df392",
+      "failedTest": "records the MAC, the answer and the requests to both comparisons"
+    },
+    {
+      "name": "the record exchanges the two comparisons",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "65a56c8ddba8fd3096e057c6da76ad3b02b744ba8a8bb365f4e9a875fc4e2ffa",
+      "failedTest": "records the MAC, the answer and the requests to both comparisons"
+    },
+    {
+      "name": "the record shows the answer as the MAC",
+      "file": "src/challenge/mac-recovery.ts",
+      "artifactSha256": "d843d08a54a081d9a3c97bdc3591a90c070281523d74f2d163bcb3defcfb4440",
+      "failedTest": "records the MAC, the answer and the requests to both comparisons"
+    }
+  ],
+  "allKilled": true
+}
