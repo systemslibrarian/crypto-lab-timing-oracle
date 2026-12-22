@@ -75,8 +75,11 @@ describe("initUi integration", () => {
       disconnect(): void {}
     }
     window.IntersectionObserver = ImmediateIO as unknown as typeof IntersectionObserver;
+    // Reduced motion makes the mechanism animations finish at once. With real
+    // timers still pending, a step could fire after the test environment is
+    // gone ("window is not defined"). The browser suite tests the animations.
     window.matchMedia = ((query: string) => ({
-      matches: false,
+      matches: query.includes("prefers-reduced-motion"),
       media: query,
       addEventListener: () => undefined,
       removeEventListener: () => undefined,
