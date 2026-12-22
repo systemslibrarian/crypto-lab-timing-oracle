@@ -181,7 +181,7 @@ function renderAppShell(): void {
             <h3 id="strcmp-mech-title" class="mechanism-title">The mechanism, step by step</h3>
             <button id="strcmp-mech-play" class="mech-play" type="button" aria-label="Replay the compare-loop animation">▶ Replay</button>
           </div>
-          <p class="mechanism-lead">This runs the compare loop for real on your current guess and counts character checks — no timer, so it is exact every run. The comparator walks UTF-16 code units, which is what &ldquo;character&rdquo; counts here; for accented letters or emoji that is not the same as UTF-8 bytes. Watch the vulnerable loop stop at the first mismatch — and try a guess of the wrong length.</p>
+          <p class="mechanism-lead">This runs the compare loop for real on your current guess and counts character checks — no timer, so it is exact every run. The comparator walks UTF-16 code units, which is what &ldquo;character&rdquo; counts here; for accented letters or emoji that is not the same as UTF-8 bytes. Watch the vulnerable loop stop at the first mismatch — and try a guess of the wrong length. The constant-time comparison hides which characters differ, not the length: it runs to the longer of the two strings, so it assumes values whose length is fixed or public, such as MACs.</p>
           <div class="mech-grid" tabindex="0" role="region" aria-label="Character-by-character comparison of secret and guess">
             <div class="mech-row" data-role="target-row"></div>
             <div class="mech-row" data-role="guess-row"></div>
@@ -241,7 +241,7 @@ function renderAppShell(): void {
 
       <section class="panel" aria-labelledby="panel3-title">
         <div class="panel-head">
-          <h2 id="panel3-title">Panel 3 — RSA Private Key Bit Leakage</h2>
+          <h2 id="panel3-title">Panel 3 — RSA Key-Bit Timing (mechanism demonstration)</h2>
           <span class="status warn">Always use constant-time exponentiation</span>
         </div>
         <p class="panel-text">Square-and-multiply uses a secret-dependent branch on each exponent bit. Montgomery ladder keeps operation count uniform.</p>
@@ -273,7 +273,7 @@ function renderAppShell(): void {
 
       <section class="panel" aria-labelledby="panel4-title">
         <div class="panel-head">
-          <h2 id="panel4-title">Panel 4 — Cache-Timing Attack</h2>
+          <h2 id="panel4-title">Panel 4 — Cache Timing (mechanism demonstration)</h2>
           <div class="status-row">
             <span class="status good">AES via WebCrypto: safer path</span>
             <span class="status bad">Pure-JS AES tables: vulnerable</span>
@@ -704,14 +704,18 @@ function wireCachePanel(): () => Promise<void> {
     // The L1–DRAM ladder is deliberately NOT touched here. It is a static
     // reference diagram of typical hardware latencies; rewriting those cells on
     // every run made canned constants look like this machine's measurements.
+    const verdict = cacheVerdict(stats.cachedMean, stats.uncachedMean, stats.cachedSamples.length);
     summary.textContent =
       `Measured cached mean=${stats.cachedMean.toFixed(4)} ms, uncached mean=${stats.uncachedMean.toFixed(4)} ms. ` +
       // Name the mechanism as the likely driver, not the proven cause: this
       // page cannot rule out prefetching, frequency scaling, GC or the
       // scheduler, and it cannot see which cache level anything landed in.
-      `Cache-line residency is the mechanism this experiment is built around and the likely driver of that gap, but JavaScript cannot isolate it — prefetching, frequency scaling, GC and scheduler noise can all contribute. ` +
+      // Only a gap that the verdict counts as observed is attributed to it.
+      (verdict.tone === "leak"
+        ? `Cache-line residency is the mechanism this experiment is built around and the likely driver of that gap, but JavaScript cannot isolate it — prefetching, frequency scaling, GC and scheduler noise can all contribute. `
+        : `No gap above the panel threshold was measured this run, so there is nothing here to attribute to cache residency. `) +
       `WebCrypto delegates AES to the browser's native crypto backend instead of running key-dependent table lookups in page JavaScript, which removes this channel's classic entry point.`;
-    setVerdict("cache-verdict", cacheVerdict(stats.cachedMean, stats.uncachedMean, stats.cachedSamples.length));
+    setVerdict("cache-verdict", verdict);
     renderDataTable(
       table,
       "Mean access time for cache-resident vs evicted working set",
