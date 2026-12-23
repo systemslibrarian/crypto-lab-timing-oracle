@@ -1,4 +1,5 @@
 import "../styles/main.css";
+import { trackExhibitStrip } from "./strip";
 import { mountTimingOracleChallenge } from "./student-challenge";
 import { initUi } from "./ui";
 
@@ -27,3 +28,5 @@ if (challenge) {
 	openOldLinks();
 	window.addEventListener("hashchange", openOldLinks);
 }
+
+trackExhibitStrip();
