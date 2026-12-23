@@ -24,7 +24,7 @@ const items = records.map((r) => {
 }).join('\n');
 const html = `<section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and defensive implementation references for the components named below.</p>
+    <p>The papers behind this lab: the timing attacks it demonstrates, how constant-time code is verified, and the specifications it follows.</p>
     <ul>
 ${items}
     </ul>
