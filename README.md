@@ -81,13 +81,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-padding-oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) — another decryption-via-oracle side channel, exploiting CBC/PKCS#7 padding feedback.
-- [crypto-lab-kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) — a real timing attack on ML-KEM via non-constant-time division.
-- [crypto-lab-hqc-timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) — a decoder timing oracle against the HQC post-quantum KEM.
-- [crypto-lab-lattice-fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) — fault injection against lattice schemes, a sibling implementation-attack class.
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — how nonce misuse, another implementation pitfall, breaks AES-GCM.
-
 ## Caveats and Limitations
 
 This is a teaching tool, and two of its mechanisms are illustrative rather than literal. Read these before drawing conclusions from the numbers:
@@ -110,13 +103,6 @@ npm run test:e2e                  # build, serve dist/, and drive it in Chromium
 The crypto primitives (constant-time comparison, hex parsing, the timing-leak verdicts, and the statistics helpers) are covered by unit tests, and a happy-dom integration test boots the full UI headless. The Challenge game has 14 unit tests in `src/challenge/`, and the Python kit has 15 tests of its own. Both sides reproduce the values in `python/fixtures/mac-recovery.json`, which come from RFC 4231, the OpenSSL command line and a rule worked out by hand. Tests run in CI before every GitHub Pages deploy. No environment variables are required.
 
 `npm run test:e2e` runs three browser suites against the built bundle: `e2e/a11y.spec.ts` (WCAG A/AA across every state the lab renders, at desktop and 380px, in the one theme it ships), `e2e/challenge.spec.ts` (14 tests that run the starter, the worked solution and the control in the page's own Python) and `e2e/claims.spec.ts`, which checks that what the page says matches what it measured. Each panel's verdict is recomputed from the numbers that panel itself rendered — never compared against a fixed sentence — the mechanism counters are checked for internal consistency (inspected + skipped bytes = secret length; naive multiplies = the exponent's Hamming weight), the displayed MAC is re-derived independently with WebCrypto, and every failure path (malformed MAC hex, a fault-injected WebCrypto failure) must both reach its failure state and name its cause. Any uncaught page exception fails the run.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 
 ## Lighthouse quality and publishing
 
@@ -141,6 +127,8 @@ retains its failing exit status.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Timing attacks on private-key operations.** Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113. [doi:10.1007/3-540-68697-5_9](https://doi.org/10.1007/3-540-68697-5_9). Timing attacks on implementations of Diffie-Hellman, RSA, DSS and other systems; Panel 3 cites this paper beside its square-and-multiply demonstration, and Panel 5 names it as Kocher 1996.
 - **Remote timing through network noise.** Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009. [doi:10.1145/1455526.1455530](https://doi.org/10.1145/1455526.1455530). Measures how precisely an attacker can time a server despite network jitter, and designs filters that resolve 15-100 microseconds across the Internet and 100 ns on a local network; the problem of noisy times and repeated samples that the Challenge poses.
 - **Lucky Thirteen timing attack on TLS.** Nadhem J. AlFardan, Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526-540. [doi:10.1109/sp.2013.42](https://doi.org/10.1109/sp.2013.42). Distinguishes and recovers plaintext of TLS and DTLS records from small differences in decryption processing time, shown over realistic networks against implementations including OpenSSL; the Lucky Thirteen attack that Panel 5 names.
@@ -152,4 +140,22 @@ retains its failing exit status.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
+- [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/)
+- [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

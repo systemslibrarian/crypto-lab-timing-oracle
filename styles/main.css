@@ -91,7 +91,9 @@ a {
   z-index: 99;
 }
 
-#app {
+/* The content column. It holds #app (hero, Challenge callout, exhibit strip and the panels in <main>), the Challenge
+   panel, Further reading, Related demos and the verse, so all of them share <main>'s left and right edges. */
+.page-column {
   max-width: 1140px;
   margin: 0 auto;
   padding: 0.8rem;
@@ -241,8 +243,7 @@ main {
 }
 
 .panel,
-.why,
-.footer {
+.why {
   background: linear-gradient(165deg, var(--panel), color-mix(in srgb, var(--panel) 80%, var(--bg-soft)));
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -667,27 +668,14 @@ button[aria-busy="true"] {
   min-height: 44px;
 }
 
-.footer {
-  margin: 0.9rem 0 1.2rem;
-}
-
 .github {
   font-weight: 700;
   background: color-mix(in srgb, var(--accent) 25%, var(--panel));
   margin-bottom: 0.4rem;
 }
 
-.page-footer {
-  max-width: 1140px;
-  margin: 1.5rem auto 2rem;
-  padding: 1.5rem 0.8rem;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
 @media (min-width: 768px) {
-  #app {
+  .page-column {
     padding: 1.2rem;
   }
 
@@ -745,9 +733,7 @@ button[aria-busy="true"] {
   --student-alarm-ink: var(--text);
   --student-display: "Space Grotesk", "Trebuchet MS", sans-serif;
   box-sizing: border-box;
-  width: calc(100% - 1.6rem);
-  max-width: 1100px;
-  margin: 0.4rem auto 1.5rem;
+  margin: 0.9rem 0 0;
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -779,19 +765,90 @@ button[aria-busy="true"] {
   font-variant-ligatures: none;
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+/* A strip link lands the panel's top just under the sticky top bar. */
+#main-content > .panel {
+  scroll-margin-top: 5rem;
+}
+
+/* ---- The exhibit strip (the shared layout). --strip-line is --border-strong: 4.08:1 on --panel, 4.81:1 on --bg. ---- */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--panel);
   color: var(--text);
-  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---- The end of the page (the shared layout): Further reading, Related demos, the verse. ---- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; font-size: 0.85rem; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

@@ -772,8 +772,8 @@ test('only one panel is ever being timed at once', async ({ page }) => {
     observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-busy'] });
   }, ids);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  // High enough for all four panels from the first paint. Below the link to the Challenge, Panel 4 starts at about
-  // 4,300 px, and at about 4,040 px after the panels above it have finished.
+  // High enough for all four panels from the first paint. Below the link to the Challenge and the exhibit strip, Panel 4
+  // starts at about 4,420 px, and at about 4,160 px after the panels above it have finished.
   await page.setViewportSize({ width: 1280, height: 5600 });
   await page.goto('.');
   await expect(page.locator('#main-content')).toBeVisible();

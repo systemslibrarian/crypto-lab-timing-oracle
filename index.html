@@ -155,14 +155,17 @@
     else dedupeBanner();
   })();
 </script>
+    <!-- The layout every lab shares: hero, Challenge callout, exhibit strip and exhibits (drawn into #app by
+         src/ui.ts), the Challenge panel, then Further reading, Related demos and the verse, all in one column. -->
+    <div class="page-column">
     <div id="app"></div>
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>The papers behind this lab: the timing attacks it demonstrates, how constant-time code is verified, and the specifications it follows.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Timing attacks on private-key operations.</strong> Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113. <a href="https://doi.org/10.1007/3-540-68697-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68697-5_9</a>. Timing attacks on implementations of Diffie-Hellman, RSA, DSS and other systems; Panel 3 cites this paper beside its square-and-multiply demonstration, and Panel 5 names it as Kocher 1996.</li>
       <li><strong>Remote timing through network noise.</strong> Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009. <a href="https://doi.org/10.1145/1455526.1455530" target="_blank" rel="noopener noreferrer">doi:10.1145/1455526.1455530</a>. Measures how precisely an attacker can time a server despite network jitter, and designs filters that resolve 15-100 microseconds across the Internet and 100 ns on a local network; the problem of noisy times and repeated samples that the Challenge poses.</li>
       <li><strong>Lucky Thirteen timing attack on TLS.</strong> Nadhem J. AlFardan, Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526-540. <a href="https://doi.org/10.1109/sp.2013.42" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2013.42</a>. Distinguishes and recovers plaintext of TLS and DTLS records from small differences in decryption processing time, shown over realistic networks against implementations including OpenSSL; the Lucky Thirteen attack that Panel 5 names.</li>
@@ -175,18 +178,24 @@
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
 
-<footer class="page-footer">
-      <p class="footer-related">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">crypto-lab-padding-oracle</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">crypto-lab-kyberslash</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/">crypto-lab-hqc-timing</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">crypto-lab-lattice-fault</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">crypto-lab-nonce-guard</a>
-      </p>
-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">KyberSlash</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/">HQC Timing</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">Lattice Fault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

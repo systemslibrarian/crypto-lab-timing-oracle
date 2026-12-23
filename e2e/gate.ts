@@ -210,18 +210,25 @@ export async function assertSingleBanner(page: Page): Promise<void> {
  * reliably visible to a source grep, because a role can be assigned as a JS
  * property in an element-creation helper rather than as markup. Ask the DOM.
  *
- * This lab has three lists: `.rules` and `.hall` in Panel 5, and the `<ol>`/`<ul>`
- * pair carry no role. They are also never empty, so the second failure mode
- * cannot fire here today — which is a property of the content, not of the code,
- * and is exactly why the assertion is cheap enough to keep.
+ * `.rules` and `.hall` in Panel 5 carry no role. The shared layout's lists do:
+ * the exhibit strip's `<ol>`, Further reading and Related demos each carry
+ * `role="list"`, which restores the list semantics Safari drops from a list
+ * styled `list-style: none`. So the one explicit role allowed is `list`, and
+ * only on a list that has children: any other role still fails, and so does an
+ * empty `role="list"`, the second failure mode above.
  */
 export async function assertListSemantics(page: Page): Promise<void> {
   const broken = await page.$$eval('ul[role], ol[role]', (els) =>
-    els.map(
-      (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
-    )
+    els
+      .filter((e) => e.getAttribute('role') !== 'list' || e.children.length === 0)
+      .map(
+        (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
+      )
   );
-  expect(broken, 'an explicit role on a list deletes its list semantics').toEqual([]);
+  expect(
+    broken,
+    'an explicit non-list role on a list deletes its semantics; an empty role="list" fails aria-required-children'
+  ).toEqual([]);
 }
 
 /**
@@ -669,8 +676,8 @@ export async function scan(page: Page, label: string): Promise<void> {
   // WCAG-tagged, so `withTags` alone does not reach them — and this page has the
   // shape they catch: a sticky `<header role="banner">` above a `<div id="app">`
   // that itself contains a `<header class="cl-hero">` with an
-  // `<aside class="cl-hero-why">` inside it, plus two `<nav>`s and a
-  // `<footer>` sibling.
+  // `<aside class="cl-hero-why">` inside it, plus four `<nav>`s (the bar's, the
+  // exhibit strip, Panel 5's links and Related demos) and a `<footer>`.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([
@@ -799,9 +806,10 @@ async function awaitAutoRun(page: Page, buttonId: string, verdictId: string): Pr
  *  - HOVER IS A STATE, AND IT PERSISTS AFTER A CLICK. `:hover` stays on the
  *    element under the pointer after `page.click()` resolves, so it is the state
  *    a reader occupies the instant after pressing Run. `.cl-btn:hover` in the
- *    shared bar repaints its fill, and it is scanned explicitly; a run button and
- *    a related-demo chip are hovered too, so a hover rule added to either is
- *    measured the day it lands rather than the next time someone remembers.
+ *    shared bar repaints its fill, and it is scanned explicitly; a run button,
+ *    a Panel 5 related-demo chip, an exhibit strip link and a Related demos
+ *    link are hovered too, so a hover rule added to any of them is measured the
+ *    day it lands rather than the next time someone remembers.
  *
  *  - THE REPLAY BUTTONS BYPASS REDUCED MOTION ON PURPOSE. `animate.ts` sets its
  *    `respectMotion` flag around an explicit press, so a Replay steps the
@@ -930,6 +938,12 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.locator('.links a').first().hover();
   await scanAt('a Panel 5 related-demo chip hovered');
+
+  await page.locator('.exhibit-strip-item').first().hover();
+  await scanAt('an exhibit strip link hovered');
+
+  await page.locator('.related-demos a').first().hover();
+  await scanAt('a Related demos link hovered');
 
   await page.locator('.cl-topbar .cl-btn').first().hover();
   await scanAt('a shared top bar control hovered');

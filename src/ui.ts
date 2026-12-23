@@ -154,9 +154,19 @@ function renderAppShell(): void {
     <aside class="challenge-callout" aria-label="Student challenge">
       <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
     </aside>
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#panel-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> String Comparison Timing Attack</a></li>
+        <li><a class="exhibit-strip-item" href="#panel-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> HMAC Verification Timing Leak</a></li>
+        <li><a class="exhibit-strip-item" href="#panel-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> RSA Key-Bit Timing</a></li>
+        <li><a class="exhibit-strip-item" href="#panel-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Cache Timing</a></li>
+        <li><a class="exhibit-strip-item" href="#panel-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Defense Patterns and Real-World Impact</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+      </ol>
+    </nav>
 
     <main id="main-content" aria-label="Timing oracle demo panels">
-      <section class="panel" aria-labelledby="panel1-title">
+      <section class="panel" id="panel-1" aria-labelledby="panel1-title">
         <div class="panel-head">
           <h2 id="panel1-title">Panel 1 — String Comparison Timing Attack</h2>
           <div class="status-row">
@@ -214,7 +224,7 @@ function renderAppShell(): void {
         </details>
       </section>
 
-      <section class="panel" aria-labelledby="panel2-title">
+      <section class="panel" id="panel-2" aria-labelledby="panel2-title">
         <div class="panel-head">
           <h2 id="panel2-title">Panel 2 — HMAC Verification Timing Leak</h2>
           <span class="status warn">Always use constant-time MAC verification</span>
@@ -239,7 +249,7 @@ function renderAppShell(): void {
         <p class="panel-note panel-caveat"><strong>Honest caveat:</strong> the "constant-time" JS here has a uniform <em>instruction schedule</em>, but JavaScript is not truly constant-time at the engine level — JIT, GC, and branch prediction can still add data-dependent variation. In production, use a vetted native primitive.</p>
       </section>
 
-      <section class="panel" aria-labelledby="panel3-title">
+      <section class="panel" id="panel-3" aria-labelledby="panel3-title">
         <div class="panel-head">
           <h2 id="panel3-title">Panel 3 — RSA Key-Bit Timing (mechanism demonstration)</h2>
           <span class="status warn">Always use constant-time exponentiation</span>
@@ -271,7 +281,7 @@ function renderAppShell(): void {
         <p class="panel-note"><a href="https://cr.yp.to/bib/1996/kocher.pdf">Kocher (1996), section 6</a> reports measurements with the RSAREF toolkit and a Diffie-Hellman example modulus.</p>
       </section>
 
-      <section class="panel" aria-labelledby="panel4-title">
+      <section class="panel" id="panel-4" aria-labelledby="panel4-title">
         <div class="panel-head">
           <h2 id="panel4-title">Panel 4 — Cache Timing (mechanism demonstration)</h2>
           <div class="status-row">
@@ -299,7 +309,7 @@ function renderAppShell(): void {
         <p class="panel-note">Bernstein, 2005: cache-timing attacks on AES table lookups; AES-NI avoids lookup-table leakage.</p>
       </section>
 
-      <section class="panel" aria-labelledby="panel5-title">
+      <section class="panel" id="panel-5" aria-labelledby="panel5-title">
         <h2 id="panel5-title">Panel 5 — Defense Patterns and Real-World Impact</h2>
         <ol class="rules" aria-label="Constant-time defense checklist">
           <li>No secret-dependent branches.</li>
